@@ -20,7 +20,10 @@ async def start(update, context):
         f"<code>{TRUST_WALLET_USDT_ADDRESS}</code>\n\n"
         f"After sending, use /status to check activation."
     )
-    await update.message.reply_text(welcome_text, parse_mode=ParseMode.HTML)
+    await update.message.reply_text(    f"<b>Welcome to Premium Bot!</b>\n\n"
+        f"To get access, please send {USDT_MONTHLY_PRICE} USDT (TRC20) to:\n"
+        f'<a href="https://tronscan.org/address/{TRUST_WALLET_USDT_ADDRESS}">{TRUST_WALLET_USDT_ADDRESS}</a>\n\n'
+        f"After sending, use /status to check activation.", parse_mode=ParseMode.HTML)
 
 def verify_trc20_payment(address, amount):
     if not TRONSCAN_API_KEY:
